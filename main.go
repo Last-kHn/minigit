@@ -8,6 +8,8 @@ import (
 
 func main() {
 
+  InitLogger()
+
 	if len(os.Args) < 2 {
 		fmt.Println("Uso: minigit <comando>")
 		return
@@ -40,6 +42,40 @@ func main() {
 
 	case "log":
 		showLog()
+
+	case "status":
+		ShowStatus()
+
+  case "branch":
+    if len(os.Args) < 3 {
+        listBranches()
+        return
+    }
+
+    createBranch(os.Args[2])
+  
+  case "checkout":
+
+    if len(os.Args) < 3 {
+        fmt.Println("Debe indicar una rama.")
+        return
+    }
+    
+    checkoutBranch(os.Args[2])
+  case "merge":
+
+	  if len(os.Args) < 3 {
+		  fmt.Println("Debe indicar una rama.")
+		  return
+  	}
+
+	  mergeBranch(os.Args[2])
+
+  case "help":
+    showHelp()
+
+  case "version":
+    showVersion()
 
 	default:
 		fmt.Println("Comando no reconocido")

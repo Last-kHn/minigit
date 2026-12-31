@@ -1,0 +1,11 @@
+# Binarios compilados
+minigit
+*.exe
+
+# Carpeta interna de pruebas de MiniGit
+.minigit/
+
+# Archivos temporales y de prueba
+*.save
+*.log
+*.txt
