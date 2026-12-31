@@ -14,7 +14,13 @@ func ShowStatus() {
 		return
 	}
 
-	fmt.Println("=== ESTADO DEL REPOSITORIO ===")
+	fmt.Println("======================================")
+	fmt.Println("           MiniGit v1.0")
+	fmt.Println("======================================")
+	fmt.Println()
+
+	fmt.Println("Rama actual:")
+	fmt.Println(" *", getCurrentBranch())
 	fmt.Println()
 
 	if len(files) == 0 {
@@ -22,9 +28,12 @@ func ShowStatus() {
 		return
 	}
 
-	fmt.Printf("Archivos preparados: %d\n\n", len(files))
+	fmt.Printf("Archivos preparados (%d):\n\n", len(files))
 
 	for _, file := range files {
-		fmt.Println("- " + file.Name())
+		fmt.Println(" +", file.Name())
 	}
+
+	fmt.Println()
+	fmt.Println("Estado: Listo para realizar un commit.")
 }

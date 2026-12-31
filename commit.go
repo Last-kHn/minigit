@@ -5,6 +5,7 @@ import (
 	"fmt"
 	"os"
 	"path/filepath"
+  "strings"
 	"time"
 )
 
@@ -15,6 +16,36 @@ func generateHash(text string) string {
 	hash.Write([]byte(text))
 
 	return fmt.Sprintf("%x", hash.Sum(nil))[:8]
+}
+
+func getCurrentBranch() string {
+
+	data, err := os.ReadFile(".minigit/HEAD")
+
+	if err != nil {
+		return "main"
+	}
+
+	return strings.TrimSpace(string(data))
+}
+
+func updateBranchCommit(commitID string) {
+
+	branch := getCurrentBranch()
+
+	branchPath := filepath.Join(
+		".minigit",
+		"branches",
+		branch+".txt",
+	)
+
+	content := fmt.Sprintf(
+		"Rama: %s\nUltimoCommit: %s\n",
+		branch,
+		commitID,
+	)
+
+	os.WriteFile(branchPath, []byte(content), 0644)
 }
 
 func createCommit(message string) {
@@ -51,7 +82,8 @@ func createCommit(message string) {
 	// Escribir información
 	file.WriteString("Commit: " + commitID + "\n")
 	file.WriteString("Fecha: " + date + "\n")
-	file.WriteString("Mensaje: " + message + "\n\n")
+  file.WriteString("Mensaje: " + message + "\n")
+  file.WriteString("Rama: " + getCurrentBranch() + "\n\n")	
 
 	file.WriteString("Archivos:\n")
 
@@ -70,11 +102,15 @@ func createCommit(message string) {
 
 	os.Remove(filePath)
 	}	
+  
+  updateBranchCommit(commitID)
 
-	fmt.Println("Commit realizado:", commitID)
+  fmt.Println("Commit realizado:", commitID)
+  fmt.Println("Rama:", getCurrentBranch())
+
   Logger.Println("Commit creado: " + commitID)
 
-	fmt.Println("Staging limpiado correctamente.")
+  fmt.Println("Staging limpiado correctamente.")
 	}
 
 func showLog() {
@@ -82,14 +118,25 @@ func showLog() {
 	files, err := os.ReadDir(".minigit/commits")
 
 	if err != nil || len(files) == 0 {
-		fmt.Println("No hay commits")
+		fmt.Println("No hay commits registrados.")
 		return
 	}
 
-	fmt.Println("=== HISTORIAL ===")
+	fmt.Println("======================================")
+	fmt.Println("      HISTORIAL DE COMMITS")
+	fmt.Println("======================================")
 
 	for _, file := range files {
 
-		fmt.Println(file.Name())
+		data, err := os.ReadFile(
+			filepath.Join(".minigit/commits", file.Name()),
+		)
+
+		if err != nil {
+			continue
+		}
+
+		fmt.Println(string(data))
+		fmt.Println("--------------------------------------")
 	}
 }

@@ -1,21 +1,11 @@
-# Repositorio generado por MiniGit
+# Binarios compilados
+minigit
+*.exe
+
+# Carpeta interna de pruebas de MiniGit
 .minigit/
 
-# Ejecutable compilado
-minigit
-minigigt
-
-# Logs
+# Archivos temporales y de prueba
+*.save
 *.log
-
-# Archivos temporales
-*.tmp
-*.bak
-
-# Configuración de editores
-.vscode/
-.idea/
-
-# Archivos del sistema
-.DS_Store
-Thumbs.db
+*.txt

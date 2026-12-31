@@ -53,6 +53,24 @@ func main() {
     }
 
     createBranch(os.Args[2])
+  
+  case "checkout":
+
+    if len(os.Args) < 3 {
+        fmt.Println("Debe indicar una rama.")
+        return
+    }
+    
+    checkoutBranch(os.Args[2])
+  case "merge":
+
+	  if len(os.Args) < 3 {
+		  fmt.Println("Debe indicar una rama.")
+		  return
+  	}
+
+	  mergeBranch(os.Args[2])
+
   case "help":
     showHelp()
 
